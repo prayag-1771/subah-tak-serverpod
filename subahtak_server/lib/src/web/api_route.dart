@@ -17,7 +17,7 @@ class ApiRoute extends Route {
 
   static final _roomId = RegExp(r'^[a-z0-9-]{1,32}$');
   static const _mostBytes = 100000;
-  static final _knowledge = Knowledge.read(Directory('knowledge'));
+  static final _knowledge = Knowledge.read(Directory('web/knowledge'));
 
   @override
   void injectIn(RelicRouter router) => router

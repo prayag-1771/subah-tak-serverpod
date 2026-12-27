@@ -1,4 +1,4 @@
-/** One reading from a room node (real hardware or the cloud simulator). */
+/** One reading from a room node (real hardware or the server simulator). */
 export interface Reading {
   /** Epoch milliseconds. For the simulated room this is simulated clock time. */
   t: number

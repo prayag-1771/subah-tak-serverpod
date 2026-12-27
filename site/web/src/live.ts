@@ -49,7 +49,7 @@ export function verdictOf(status: Forecast['status'], at?: number, cause?: 'air'
   return { en: t('Safe till morning', 'सुबह तक सुरक्षित'), hi: 'आज रात यह कमरा सुबह तक सुरक्षित रहना चाहिए।' }
 }
 
-/** The same rule as the cloud: whichever danger comes first, the air reaching its line or the oxygen its cut-off. */
+/** The same rule as the server: whichever danger comes first, the air reaching its line or the oxygen its cut-off. */
 export function combine(f: Pick<Forecast, 'status' | 'at' | 'window'>, o?: Omit<Oxygen, 'trace'>): { status: Forecast['status']; at?: number; window?: [number, number | undefined]; cause?: 'air' | 'oxygen' } {
   const oxySoon = o?.atHigh !== undefined && o.now > O2_CUTOFF
   const oxyNow = !!o && oxygenAlarm(o)

@@ -1,7 +1,7 @@
 // Ask Subah Tak: the parts of answering a question that need no model. Which language a question is in, the questions
-// that are refused before any model sees them, the check that no answer carries gas amounts, the vetted documents in
+// that are refused before any model sees them, the check that no answer carries gas amounts, the documents in
 // knowledge/ read into passages, a small Hindi/English search over them, the prompt for the model, and how the answer's
-// citations are numbered. The cloud (infra/lambda/ask.ts), the page and the tests share it.
+// citations are numbered. The page uses it when the server cannot be reached; the server has the same rules in Dart.
 
 export type AskLang = 'en' | 'hi'
 
@@ -76,7 +76,7 @@ const ASKS_IF_SAFE = /^\s*(is it|is that|would it be|will it be|can i safely|is 
 /**
  * Questions refused before any model or search sees them, in Hindi and English: amounts of gas, keeping a room shut or
  * a heater's safety cut-off defeated, medicines and diagnosis, and harming someone. Fixed rules, like every other
- * safety decision in Subah Tak; the guardrail checks again after.
+ * safety decision in Subah Tak.
  */
 export function screenQuestion(raw: string): AskRefusal | undefined {
   const q = askNormalise(raw).replace(/\s+/g, ' ').trim()

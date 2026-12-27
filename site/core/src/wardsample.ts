@@ -18,7 +18,7 @@ export const SAMPLE_AREAS = [
   { id: 'asr', city: 'Amritsar', cityHi: 'अमृतसर', lat: 31.634, lng: 74.8723, rooms: 10 },
 ] as const
 
-/** The room linked to the site's live demo room, when the cloud can read it. */
+/** The room linked to the site's live demo room, when the server can read it. */
 export const DEMO_ROOM_ID = 'lko-01'
 
 const pick = <T>(r: () => number, xs: readonly (readonly [T, number])[]): T => {

@@ -9,10 +9,18 @@ void run(List<String> args) async {
 
   pod.webServer.addRoute(ApiRoute(), '/');
 
-  // The website is built into web/app. Its pages are drawn in the browser, so any other path gets the same file.
+  // The website is built into web/app. Its pages are drawn in the browser, so a path that is not a file gets the
+  // same page. The API's own "not found" stays what it is.
   final page = File('web/app/index.html');
   if (page.existsSync()) {
-    pod.webServer.addRoute(SpaRoute(page.parent, fallback: page), '/');
+    pod.webServer.addMiddleware(
+      FallbackMiddleware(
+        fallback: StaticRoute.file(page, cacheControlFactory: (_, _) => null),
+        on: (r) => r.statusCode == 404 && r.body.bodyType?.mimeType != MimeType.json,
+      ).call,
+      '/',
+    );
+    pod.webServer.addRoute(StaticRoute.directory(page.parent, cacheControlFactory: (_, _) => null), '/');
   }
 
   await pod.start();

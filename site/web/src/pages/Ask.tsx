@@ -1,7 +1,6 @@
-// Ask Subah Tak: questions about heaters, angithis, fresh air and what to do, answered from the vetted Hindi and
-// English documents in knowledge/ only, with their sources. The cloud screens each question with a Bedrock
-// guardrail (infra/lambda/ask.ts); when it cannot be reached, the page answers with the same search over the same
-// documents, bundled in, and says so.
+// Ask Subah Tak: questions about heaters, angithis, fresh air and what to do, answered from the Hindi and English
+// documents in subahtak_server/web/knowledge only, with their sources. The server searches them; when it cannot be
+// reached, the page answers with the same search over the same documents, bundled in, and says so.
 import { BookOpen, Send, Volume2 } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { ASK_MAX_CHARS, askLanguage, askRefusal, extractiveAnswer, knowledgeIndex, numberCitations, parseKnowledge, screenQuestion, searchKnowledge, type AskAnswer, type KnowledgeDoc } from '../../../core/src/index.ts'
@@ -11,8 +10,8 @@ import { isHi, t } from '../lang.ts'
 import { say } from '../speech.ts'
 import { Header } from '../TopBar.tsx'
 
-// the same documents the cloud answers from, in the page for when it cannot be reached
-const FILES = import.meta.glob('../../../knowledge/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+// the same documents the server answers from, in the page for when it cannot be reached
+const FILES = import.meta.glob('../../../../subahtak_server/web/knowledge/*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 const DOCS: KnowledgeDoc[] = Object.values(FILES).map(parseKnowledge)
 
 const SUGGEST: [string, string][] = [
@@ -26,7 +25,7 @@ const SUGGEST: [string, string][] = [
 
 type Answered = AskAnswer & { where: 'server' | 'page'; q: string }
 
-/** The same steps as the cloud, minus the guardrail and the model: for when the cloud cannot be reached. */
+/** The same steps as the server, for when it cannot be reached. */
 function answerHere(q: string, index: ReturnType<typeof knowledgeIndex>): Answered {
   const lang = askLanguage(q, isHi() ? 'hi' : 'en')
   const refused = screenQuestion(q)

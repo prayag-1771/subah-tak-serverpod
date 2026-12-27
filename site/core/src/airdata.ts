@@ -9,7 +9,7 @@ export interface LearnedRoom {
   room: RoomDescription
   /** The rate the room really had that night (the simulation knows it; a real box never does). */
   truth: number
-  /** The rate the box learned from the night's curve, the same way the cloud learns it. Undefined: the curve did not pin it down. */
+  /** The rate the box learned from the night's curve, the same way the server learns it. Undefined: the curve did not pin it down. */
   learned?: number
 }
 

@@ -1,5 +1,5 @@
 // Play a night: a whole winter night in about a minute, run in the browser by the same room model, forecast and
-// alert rules as the cloud (see replay.ts). The player lingers on every moment that matters and says each message
+// alert rules as the server (see replay.ts). The player lingers on every moment that matters and says each message
 // aloud; the dial, the room phone, the box's screen, the family's phone and the alert chain follow minute by minute.
 import clsx from 'clsx'
 import { FastForward, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
@@ -163,7 +163,7 @@ function phoneOf(f: Frame): PhoneState {
   return { kind: 'learning' }
 }
 
-/** Oxygen through the night: the cloud's estimate (dashed) against the simulated room's true value, with the cut-off. */
+/** Oxygen through the night: the server's estimate (dashed) against the simulated room's true value, with the cut-off. */
 function OxygenStrip({ run, idx }: { run: NightRun; idx: number }) {
   const W = 1000
   const H = 96
@@ -200,8 +200,8 @@ function OxygenStrip({ run, idx }: { run: NightRun; idx: number }) {
       </svg>
       <p className="mt-1 text-[0.8125rem] text-faint">
         {t(
-          "Solid: the simulated room's true oxygen. Dashed: the cloud's estimate, from the heater, the room and the air-change rate in the sensors' curve.",
-          'ठोस रेखा: नकली कमरे की असली ऑक्सीजन। टूटी रेखा: क्लाउड का अनुमान, हीटर, कमरे और सेंसर के वक्र में छिपे हवा-बदलाव से।',
+          "Solid: the simulated room's true oxygen. Dashed: the server's estimate, from the heater, the room and the air-change rate in the sensors' curve.",
+          'ठोस रेखा: नकली कमरे की असली ऑक्सीजन। टूटी रेखा: सर्वर का अनुमान, हीटर, कमरे और सेंसर के वक्र में छिपे हवा-बदलाव से।',
         )}
       </p>
     </div>
@@ -282,7 +282,7 @@ export function NightPage() {
   const [speed, setSpeed] = useState(1)
   const scenario = SCENARIOS[pick]
   const run = useMemo(() => runNight(scenario.setup), [scenario])
-  // the same room on the same night with nobody watching: no warning, no alarm, no fan from the cloud
+  // the same room on the same night with nobody watching: no warning, no alarm, no fan from the server
   const ghost = useMemo(() => runNight({ ...scenario.setup, unwatched: true }), [scenario])
   const { idx, frame, playing, beat, toggle, seek, reset, speaker, talking } = usePlayer(run, sound, speed)
   useEffect(() => {
@@ -369,7 +369,7 @@ export function NightPage() {
             <header className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-[1.0625rem] font-semibold">{t(`${scenario.setup.person}'s room · a replayed night`, `${scenario.setup.person} का कमरा · दोहराई गई एक रात`)}</p>
-                <p className="mono mt-1 text-faint">{t('Same room model, forecast and alert rules as the cloud · in your browser', 'क्लाउड वाला ही कमरे का मॉडल, पूर्वानुमान और अलर्ट के नियम · आपके ब्राउज़र में')}</p>
+                <p className="mono mt-1 text-faint">{t('Same room model, forecast and alert rules as the server · in your browser', 'सर्वर वाला ही कमरे का मॉडल, पूर्वानुमान और अलर्ट के नियम · आपके ब्राउज़र में')}</p>
               </div>
               <p className="tnum shrink-0 font-mono text-[1.25rem] leading-none font-medium whitespace-nowrap sm:text-[1.75rem]">{clock(frame.t)}</p>
             </header>
@@ -392,7 +392,7 @@ export function NightPage() {
                   }
                   label={
                     !frame.online
-                      ? t('the cloud hears nothing', 'क्लाउड तक कुछ नहीं पहुँच रहा')
+                      ? t('the server hears nothing', 'सर्वर तक कुछ नहीं पहुँच रहा')
                       : v.status === 'danger-soon' && v.cause === 'oxygen'
                         ? t(`oxygen could be ${O2_CUTOFF}% from, in ${hm(Math.round(((v.at ?? frame.t) - frame.t) / 60_000))}`, `से ऑक्सीजन ${O2_CUTOFF}% हो सकती है, ${hm(Math.round(((v.at ?? frame.t) - frame.t) / 60_000))} में`)
                         : v.status === 'danger-soon'
@@ -640,8 +640,8 @@ export function NightPage() {
                   [
                     t('The room', 'कमरा'),
                     t(
-                      "is the same well-mixed box model that drives the live demo room in the cloud (core/room.ts): heater strength, air changes per hour, people's breath.",
-                      'वही मॉडल है जो क्लाउड में लाइव डेमो कमरा चलाता है (core/room.ts): हीटर की ताक़त, हर घंटे हवा कितनी बदलती है, लोगों की साँस।',
+                      "is the same well-mixed box model that drives the live demo room in the server (core/room.ts): heater strength, air changes per hour, people's breath.",
+                      'वही मॉडल है जो सर्वर में लाइव डेमो कमरा चलाता है (core/room.ts): हीटर की ताक़त, हर घंटे हवा कितनी बदलती है, लोगों की साँस।',
                     ),
                   ],
                   [
@@ -658,8 +658,8 @@ export function NightPage() {
                   [
                     t('The oxygen', 'ऑक्सीजन'),
                     t(
-                      "is estimated as the cloud does (core/oxygen.ts), from the heater, the room's size, the sleepers and the air-change rate in tonight's curve. The room model keeps the true value, and the heater's real output, to itself.",
-                      'का अनुमान वैसे ही लगता है जैसे क्लाउड में (core/oxygen.ts): हीटर, कमरे के आकार, सोने वालों और आज रात के वक्र में छिपे हवा-बदलाव से। असली मान, और हीटर की असली ताक़त, कमरे का मॉडल अपने पास रखता है।',
+                      "is estimated as the server does (core/oxygen.ts), from the heater, the room's size, the sleepers and the air-change rate in tonight's curve. The room model keeps the true value, and the heater's real output, to itself.",
+                      'का अनुमान वैसे ही लगता है जैसे सर्वर में (core/oxygen.ts): हीटर, कमरे के आकार, सोने वालों और आज रात के वक्र में छिपे हवा-बदलाव से। असली मान, और हीटर की असली ताक़त, कमरे का मॉडल अपने पास रखता है।',
                     ),
                   ],
                   [

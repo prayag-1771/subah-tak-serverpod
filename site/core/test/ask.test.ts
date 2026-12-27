@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { askLanguage, askPrompt, askRefusal, extractiveAnswer, hasGasAmounts, knowledgeIndex, numberCitations, parseKnowledge, screenQuestion, searchKnowledge, type AskRefusal, type KnowledgeDoc } from '../src/index.ts'
 
-const KNOWLEDGE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'knowledge')
+const KNOWLEDGE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'subahtak_server', 'web', 'knowledge')
 const docs: KnowledgeDoc[] = ['en', 'hi'].flatMap((lang) =>
   readdirSync(path.join(KNOWLEDGE, lang))
     .filter((f) => f.endsWith('.md'))

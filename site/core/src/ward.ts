@@ -275,7 +275,7 @@ export function wardReport(areas: Area[], weather: Record<string, NightWeather |
     .sort((a, b) => (a.min?.temp ?? Infinity) - (b.min?.temp ?? Infinity) || b.counts.likely - a.counts.likely)
 }
 
-/** What the health worker's page shows: the same from the cloud for a signed-in worker, or from the sample in the browser. */
+/** What the health worker's page shows: the same from the server for a signed-in worker, or from the sample in the browser. */
 export interface WardData {
   night: Night
   generatedAt: number

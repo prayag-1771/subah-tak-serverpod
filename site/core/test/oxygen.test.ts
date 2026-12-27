@@ -73,7 +73,7 @@ test('the first danger is whichever forecast comes first', () => {
   assert.equal(firstDanger({ status: 'safe' }, undefined), undefined)
 })
 
-/** Play a simulated night through the same steps the cloud runs: sensors → index → forecast → oxygen. */
+/** Play a simulated night through the same steps the server runs: sensors → index → forecast → oxygen. */
 function night(change?: { atH: number; controls: Partial<typeof DEFAULT_CONTROLS> }, hours = 4) {
   const sim = new RoomSim(0)
   let controls = { ...DEFAULT_CONTROLS }

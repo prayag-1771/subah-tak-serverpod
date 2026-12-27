@@ -322,7 +322,7 @@ export function trackOxygen(prev: Oxygen | undefined, o: { t: number; setup: Oxy
  * The box's own oxygen line, in its exhaust units (the index scale, as exhaustOf): the exhaust at which the
  * high-setting estimate reaches the cut-off (`on`), and under which it is back above the low mark (`off`). The
  * heater's share of the shortfall and its exhaust rise and fall together, so tonight's ratio between them turns
- * the cloud's own alarm into a level the box can watch by itself if the internet goes. The sleepers' share is
+ * the server's own alarm into a level the box can watch by itself if the internet goes. The sleepers' share is
  * taken at its full night-long level, so the line errs early.
  */
 export function boxOxygenLine(o: Oxygen, s: OxygenSetup): { on: number; off: number } | undefined {

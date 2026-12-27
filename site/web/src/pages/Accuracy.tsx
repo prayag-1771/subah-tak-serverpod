@@ -342,7 +342,7 @@ export function AccuracyPage() {
       >
         {tr(
           'Each night gets its own heater, room, window, door and people, and a heater knob turned anywhere from low to high, plus things the forecast is not told about. The first bedtime warning is locked exactly as the server gives it, then the night runs with nobody acting, and we record when the air really crossed its line and when the oxygen really fell to 18%.',
-          'हर रात का अपना हीटर, कमरा, खिड़की, दरवाज़ा और लोग हैं, और हीटर की आँच धीमी से तेज़ तक कहीं भी, और कुछ ऐसी बातें भी जो अनुमान को नहीं बताई जातीं। सोने से पहले की पहली चेतावनी ठीक वैसे ही ताले में रखी जाती है जैसे क्लाउड देता है, फिर रात बिना किसी के कुछ किए चलती है, और हम लिखते हैं कि हवा असल में कब अपनी रेखा पार करती है और ऑक्सीजन कब सच में 18% तक गिरती है।',
+          'हर रात का अपना हीटर, कमरा, खिड़की, दरवाज़ा और लोग हैं, और हीटर की आँच धीमी से तेज़ तक कहीं भी, और कुछ ऐसी बातें भी जो अनुमान को नहीं बताई जातीं। सोने से पहले की पहली चेतावनी ठीक वैसे ही ताले में रखी जाती है जैसे सर्वर देता है, फिर रात बिना किसी के कुछ किए चलती है, और हम लिखते हैं कि हवा असल में कब अपनी रेखा पार करती है और ऑक्सीजन कब सच में 18% तक गिरती है।',
         )}
       </PageHead>
 
@@ -539,13 +539,13 @@ export function AccuracyPage() {
             <Panel label={tr('What this test found, and what changed', 'इस जाँच में क्या मिला, और क्या बदला')}>
               {isHi() ? (
                 <p className="text-[0.9375rem] leading-relaxed text-muted">
-                  इस जाँच के पहले रूप में दिखा कि क्लाउड कभी-कभी चेताए गए कमरे को <b className="text-ink">"सुरक्षित ही है"</b> कह देता था, जबकि कमरा धीरे-धीरे भर ही रहा था: शाम की शुरुआत में कर्व कुछ मिनटों के लिए रेखा के नीचे आ सकता है। अब नियम सख़्त है, क्लाउड में भी और
+                  इस जाँच के पहले रूप में दिखा कि सर्वर कभी-कभी चेताए गए कमरे को <b className="text-ink">"सुरक्षित ही है"</b> कह देता था, जबकि कमरा धीरे-धीरे भर ही रहा था: शाम की शुरुआत में कर्व कुछ मिनटों के लिए रेखा के नीचे आ सकता है। अब नियम सख़्त है, सर्वर में भी और
                   यहाँ भी: तभी, जब अनुमान रेखा से काफ़ी नीचे ठहरे <b className="text-ink">और</b> हवा का बढ़ना रुक गया हो।
                 </p>
               ) : (
                 <p className="text-[0.9375rem] leading-relaxed text-muted">
-                  The first version of this test showed the cloud sometimes telling a warned room it was <b className="text-ink">safe after all</b> while the room was still slowly filling: early in the evening a curve fit can dip under the
-                  line for a few minutes. The rule is now stricter, in the cloud and here: only once the forecast settles well under the line <b className="text-ink">and</b> the air has stopped climbing.
+                  The first version of this test showed the server sometimes telling a warned room it was <b className="text-ink">safe after all</b> while the room was still slowly filling: early in the evening a curve fit can dip under the
+                  line for a few minutes. The rule is now stricter, in the server and here: only once the forecast settles well under the line <b className="text-ink">and</b> the air has stopped climbing.
                 </p>
               )}
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">

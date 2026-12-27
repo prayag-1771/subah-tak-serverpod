@@ -136,7 +136,7 @@ void main() {
   });
 
   test('questions get the same answers, and the same refusals', () {
-    final k = Knowledge.read(Directory('knowledge'));
+    final k = Knowledge.read(Directory('web/knowledge'));
     for (final x in _ref['asks']) {
       final String q = x['q'];
       expect(askLanguage(q), x['lang'], reason: q);

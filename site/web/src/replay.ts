@@ -1,4 +1,4 @@
-// One whole night, played in the browser with the code the cloud runs: the room model (core/room.ts) makes the
+// One whole night, played in the browser with the code the server runs: the room model (core/room.ts) makes the
 // readings, the Smoke-Gas Index scores them, the forecast engine fits each minute, and the same rules as the ingest
 // server decide when to warn, when to call the room safe and when to start the alert chain. The chain then steps
 // through the room, the family, the neighbour and everyone with the waits the server uses.
@@ -88,9 +88,9 @@ export interface Frame {
   air: number
   temp: number
   rh: number
-  /** What the cloud's forecast says; missing while the box is offline. */
+  /** What the server's forecast says; missing while the box is offline. */
   f?: Forecast
-  /** The cloud's oxygen estimate; missing while the box is offline. */
+  /** The server's oxygen estimate; missing while the box is offline. */
   o?: Oxygen
   /** The simulated room's true oxygen, %: no sensor measures it, the replay shows it to check the estimate. */
   o2: number
@@ -146,7 +146,7 @@ export interface NightRun {
   clearAt?: number
   fanMinutes: number
   /** What the box did on its own: how often it crossed its line, how long it ran the fan. */
-  local: { times: number; fanMinutes: number; /** of those, the oxygen line the cloud handed the box */ oxygen: number }
+  local: { times: number; fanMinutes: number; /** of those, the oxygen line the server handed the box */ oxygen: number }
   actions: { t: number; text: string }[]
 }
 
@@ -194,12 +194,12 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
   let localClear: number | undefined
   let localTimes = 0
   let localFanMinutes = 0
-  // the oxygen line the cloud hands the box (in exhaust units), and the box's own state on it
+  // the oxygen line the server hands the box (in exhaust units), and the box's own state on it
   let boxLine: { on: number; off: number } | undefined
   let oxyLocal = false
   let oxyClear: number | undefined
   let oxyTimes = 0
-  // the box's own danger flags as the cloud last saw them in its readings (only while online)
+  // the box's own danger flags as the server last saw them in its readings (only while online)
   let boxSeen = false
   let incident = false
   let stage: { key: ChainKey | 'watch'; since: number } | undefined
@@ -251,7 +251,7 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
       beat(
         'offline',
         tr('Wi-Fi drops', 'वाई-फ़ाई चला गया'),
-        tr('Nothing reaches the cloud now. The box keeps reading and keeps its own danger line.', 'अब क्लाउड तक कुछ नहीं पहुँचता। बॉक्स पढ़ता रहता है और अपनी ख़तरे की रेखा पर नज़र रखता है।'),
+        tr('Nothing reaches the server now. The box keeps reading and keeps its own danger line.', 'अब सर्वर तक कुछ नहीं पहुँचता। बॉक्स पढ़ता रहता है और अपनी ख़तरे की रेखा पर नज़र रखता है।'),
         tr('Room box, alone', 'कमरे का बॉक्स, अकेला'),
         'warn',
         2800,
@@ -287,8 +287,8 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
             'local',
             tr('The box switches the fan on by itself', 'बॉक्स ख़ुद पंखा चला देता है'),
             tr(
-              'The air reached the box’s own line of 100. It does not wait for the cloud: the relay closes at once, and its next reading tells the cloud it did.',
-              'हवा बॉक्स की अपनी 100 की रेखा तक पहुँच गई। यह क्लाउड का इंतज़ार नहीं करता: रिले तुरंत चालू होता है, और अगली रीडिंग क्लाउड को बताती है कि इसने ऐसा किया।',
+              'The air reached the box’s own line of 100. It does not wait for the server: the relay closes at once, and its next reading tells the server it did.',
+              'हवा बॉक्स की अपनी 100 की रेखा तक पहुँच गई। यह सर्वर का इंतज़ार नहीं करता: रिले तुरंत चालू होता है, और अगली रीडिंग सर्वर को बताती है कि इसने ऐसा किया।',
             ),
             tr('Room box', 'कमरे का बॉक्स'),
             'bad',
@@ -309,7 +309,7 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
         localClear ??= t
         if (t - localClear > 2 * MIN) local = false
       } else localClear = undefined
-      // and its oxygen line, from the cloud's estimate while it was online: the same rule in the firmware
+      // and its oxygen line, from the server's estimate while it was online: the same rule in the firmware
       const exhaust = exhaustOf(ix)
       if (boxLine && exhaust >= boxLine.on && !oxyLocal) {
         oxyLocal = true
@@ -321,8 +321,8 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
             'local',
             tr('The box switches the fan on for the oxygen', 'बॉक्स ऑक्सीजन के लिए ख़ुद पंखा चला देता है'),
             tr(
-              `The heater's exhaust has reached ${boxLine.on}, the line the cloud handed the box: at that level its estimate puts the oxygen at ${O2_CUTOFF}% on the high setting. The box does not wait for the cloud: the relay closes at once, and its next reading tells the cloud it did.`,
-              `हीटर का धुआँ ${boxLine.on} तक पहुँच गया है, वह रेखा जो क्लाउड ने बॉक्स को दी थी: इस स्तर पर उसके अनुमान से तेज़ आँच पर ऑक्सीजन ${O2_CUTOFF}% हो सकती है। बॉक्स क्लाउड का इंतज़ार नहीं करता: रिले तुरंत चालू होता है, और अगली रीडिंग क्लाउड को बताती है कि इसने ऐसा किया।`,
+              `The heater's exhaust has reached ${boxLine.on}, the line the server handed the box: at that level its estimate puts the oxygen at ${O2_CUTOFF}% on the high setting. The box does not wait for the server: the relay closes at once, and its next reading tells the server it did.`,
+              `हीटर का धुआँ ${boxLine.on} तक पहुँच गया है, वह रेखा जो सर्वर ने बॉक्स को दी थी: इस स्तर पर उसके अनुमान से तेज़ आँच पर ऑक्सीजन ${O2_CUTOFF}% हो सकती है। बॉक्स सर्वर का इंतज़ार नहीं करता: रिले तुरंत चालू होता है, और अगली रीडिंग सर्वर को बताती है कि इसने ऐसा किया।`,
             ),
             tr('Room box', 'कमरे का बॉक्स'),
             'bad',
@@ -333,8 +333,8 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
             'local',
             s.hasFan ? tr('The box switches the fan on for the oxygen', 'बॉक्स ऑक्सीजन के लिए ख़ुद पंखा चला देता है') : tr('The box shows O2 KAM on its screen', 'बॉक्स स्क्रीन पर O2 KAM दिखाता है'),
             tr(
-              `The heater's exhaust has reached ${boxLine.on}, the level at which the cloud's estimate said the oxygen could be down to ${O2_CUTOFF}% on the high setting. The cloud handed the box that line while it was still online.`,
-              `हीटर का धुआँ ${boxLine.on} तक पहुँच गया है, वह स्तर जिस पर क्लाउड के अनुमान के मुताबिक़ तेज़ आँच पर ऑक्सीजन ${O2_CUTOFF}% तक गिर सकती है। इंटरनेट रहते क्लाउड ने बॉक्स को यह रेखा दे दी थी।`,
+              `The heater's exhaust has reached ${boxLine.on}, the level at which the server's estimate said the oxygen could be down to ${O2_CUTOFF}% on the high setting. The server handed the box that line while it was still online.`,
+              `हीटर का धुआँ ${boxLine.on} तक पहुँच गया है, वह स्तर जिस पर सर्वर के अनुमान के मुताबिक़ तेज़ आँच पर ऑक्सीजन ${O2_CUTOFF}% तक गिर सकती है। इंटरनेट रहते सर्वर ने बॉक्स को यह रेखा दे दी थी।`,
             ),
             tr('Room box, alone', 'कमरे का बॉक्स, अकेला'),
             'bad',
@@ -352,10 +352,10 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
         tr('Wi-Fi is back', 'वाई-फ़ाई लौट आया'),
         localTimes
           ? tr(
-              `The cloud catches up. While offline the box crossed its line ${localTimes === 1 ? 'once' : `${localTimes} times`}${s.hasFan ? ` and ran the fan for ${localFanMinutes} minutes on its own` : ''}.`,
-              `क्लाउड फिर से जुड़ गया। इंटरनेट न होने पर बॉक्स ने अपनी रेखा ${localTimes === 1 ? 'एक बार' : `${localTimes} बार`} पार होते देखी${s.hasFan ? ` और ${localFanMinutes} मिनट ख़ुद पंखा चलाया` : ''}।`,
+              `The server catches up. While offline the box crossed its line ${localTimes === 1 ? 'once' : `${localTimes} times`}${s.hasFan ? ` and ran the fan for ${localFanMinutes} minutes on its own` : ''}.`,
+              `सर्वर फिर से जुड़ गया। इंटरनेट न होने पर बॉक्स ने अपनी रेखा ${localTimes === 1 ? 'एक बार' : `${localTimes} बार`} पार होते देखी${s.hasFan ? ` और ${localFanMinutes} मिनट ख़ुद पंखा चलाया` : ''}।`,
             )
-          : tr('The cloud catches up with the room.', 'क्लाउड फिर से कमरे से जुड़ गया।'),
+          : tr('The server catches up with the room.', 'सर्वर फिर से कमरे से जुड़ गया।'),
         tr('Server · reading', 'सर्वर · रीडिंग'),
         'ok',
         3400,
@@ -363,7 +363,7 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
     wasOnline = online
 
     // The box reports its own danger flags in every reading. If it had to act by itself, the room reached its danger
-    // level: the fan is the first answer, people are the second, so the cloud starts the alert chain (ingest.ts does the same).
+    // level: the fan is the first answer, people are the second, so the server starts the alert chain (ingest.ts does the same).
     const boxNow = local || oxyLocal
     const boxRose = online && !s.unwatched && boxNow && !boxSeen
     if (online) boxSeen = boxNow
@@ -516,8 +516,8 @@ export function runNight(s: Setup, opts: { every?: number } = {}): NightRun {
           byBox
             ? s.hasFan
               ? tr(
-                  'The box had to switch the fan on by itself, so the room has reached its danger level. The cloud does not leave it to the fan: one AirDangerous event starts the night alert chain, and the room phone sounds a siren and speaks.',
-                  'बॉक्स को ख़ुद पंखा चलाना पड़ा, यानी कमरा अपने ख़तरे के स्तर तक पहुँच गया है। क्लाउड इसे पंखे के भरोसे नहीं छोड़ता: एक AirDangerous इवेंट रात की अलर्ट कड़ी शुरू करता है, और कमरे का फ़ोन सायरन बजाकर बोलता है।',
+                  'The box had to switch the fan on by itself, so the room has reached its danger level. The server does not leave it to the fan: one AirDangerous event starts the night alert chain, and the room phone sounds a siren and speaks.',
+                  'बॉक्स को ख़ुद पंखा चलाना पड़ा, यानी कमरा अपने ख़तरे के स्तर तक पहुँच गया है। सर्वर इसे पंखे के भरोसे नहीं छोड़ता: एक AirDangerous इवेंट रात की अलर्ट कड़ी शुरू करता है, और कमरे का फ़ोन सायरन बजाकर बोलता है।',
                 )
               : tr(
                   'The box reached its own danger line and shows it on its screen. One AirDangerous event starts the night alert chain, and the room phone sounds a siren and speaks.',
@@ -743,7 +743,7 @@ export function summary(r: NightRun): string {
     const air = r.local.times - r.local.oxygen
     const crossed = [
       air ? tr(`crossed its own air line ${n(air)}`, `अपनी हवा की रेखा ${n(air)} पार होते देखी`) : '',
-      r.local.oxygen ? tr(`reached the oxygen line the cloud had handed it ${n(r.local.oxygen)}`, `क्लाउड की दी हुई ऑक्सीजन रेखा ${n(r.local.oxygen)} छूती देखी`) : '',
+      r.local.oxygen ? tr(`reached the oxygen line the server had handed it ${n(r.local.oxygen)}`, `सर्वर की दी हुई ऑक्सीजन रेखा ${n(r.local.oxygen)} छूती देखी`) : '',
     ]
       .filter(Boolean)
       .join(tr(' and ', ' और '))

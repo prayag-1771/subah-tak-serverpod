@@ -211,7 +211,7 @@ export function playNight(c: RoomControls, start: number, line = 100): CallNight
   }
 }
 
-/** What the box would warn about at bedtime: the earlier of the two forecasts (as the planner and the cloud pick it). */
+/** What the box would warn about at bedtime: the earlier of the two forecasts (as the planner and the server pick it). */
 export function bedtimeDanger(n: Pick<CallNight, 'told' | 'toldO2'>) {
   return firstDanger(n.told, n.toldO2.atHigh && n.toldO2.now > O2_CUTOFF ? n.toldO2 : undefined)
 }
