@@ -88,7 +88,7 @@ export function SystemPage() {
             </li>
           ))}
         </ol>
-        <Panel label={t('The server, right now', 'सर्वर, अभी')} right={<Tag tone="ok">{t(`${seen} readings seen`, `${seen} रीडिंग देखीं`)}</Tag>} className="lg:col-span-4">
+        <Panel label={t('The server, right now', 'सर्वर, अभी')} right={<Tag tone="ok">{t(`Readings seen: ${seen}`, `रीडिंग देखीं: ${seen}`)}</Tag>} className="lg:col-span-4">
           <ul className="grid gap-2.5">
             {log.map((l) => (
               <li key={l.key} className="border-t border-line pt-2.5 text-[0.875rem] leading-snug first:border-0 first:pt-0">

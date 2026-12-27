@@ -85,8 +85,8 @@ export function Presenter({ live, open, onClose }: { live: Live; open: boolean; 
             <p className="mt-0.5 text-[0.875rem] text-muted">
               {sim
                 ? t(
-                    `Night ${sim.night} · ${room?.state ? clockEn(room.state.t) : '--'} on its clock · ${sim.speed}× · ${sim.running ? 'running' : 'paused'}`,
-                    `रात ${sim.night} · उसकी घड़ी में ${room?.state ? clockEn(room.state.t) : '--'} · ${sim.speed}× · ${sim.running ? 'चल रही' : 'रुकी हुई'}`,
+                    `Night ${sim.night} · ${room?.state ? clockEn(room.state.t) : '--'} on its clock · ${sim.pace ?? sim.speed}× · ${sim.running ? 'running' : 'paused'}`,
+                    `रात ${sim.night} · उसकी घड़ी में ${room?.state ? clockEn(room.state.t) : '--'} · ${sim.pace ?? sim.speed}× · ${sim.running ? 'चल रही' : 'रुकी हुई'}`,
                   )
                 : t('Not a simulated room', 'यह नकली कमरा नहीं है')}
             </p>

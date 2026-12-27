@@ -228,7 +228,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
         </header>
 
         <div className="mt-8">
-          <p className="tnum mono text-ember" title={room.sim ? tr(`simulated night at ${room.sim.speed}×`, `${room.sim.speed}× पर चलती नकली रात`) : tr('room clock', 'कमरे की घड़ी')}>
+          <p className="tnum mono text-ember" title={room.sim ? tr(`simulated night at ${room.sim.pace ?? room.sim.speed}×`, `${room.sim.pace ?? room.sim.speed}× पर चलती नकली रात`) : tr('room clock', 'कमरे की घड़ी')}>
             {room.name} · {clockEn(t)}
           </p>
           {status === 'danger-soon' && n?.at ? (

@@ -39,7 +39,19 @@ class RoomStory {
   /// While nobody looks at the demo room its night waits. This much of a pause is still played.
   static const _catchUpMs = 90000;
 
+  /// The most a simulated night hurries while an alarm waits for somebody, so there is time to see it and answer.
+  static const _alarmPace = 5;
+
   Map<String, dynamic>? get _sim => room['sim'] as Map<String, dynamic>?;
+
+  /// How many times faster than the real clock this room's night runs just now. A real room runs at 1.
+  num get pace {
+    final speed = math.max<num>(1, (_sim?['speed'] as num?) ?? 1);
+    return room['waiting'] == null ? speed : math.min<num>(speed, _alarmPace);
+  }
+
+  /// A stretch of the room's own time, on the real clock.
+  int _onClock(int ms) => ms ~/ pace;
   Map<String, dynamic> get _episode => (room['episode'] ??= <String, dynamic>{}) as Map<String, dynamic>;
   Map<String, dynamic>? get _chain => room['chain'] as Map<String, dynamic>?;
   double get line => room['sensitive'] == true ? 80 : 100;
@@ -104,7 +116,6 @@ class RoomStory {
     final end = now;
     final sim = _sim;
     if (sim == null || sim['running'] != true) return _advanceAlert();
-    final frame = frameMs / math.max(1, (sim['speed'] as num));
     var at = (sim['playedAt'] as num).toDouble();
     final pause = end - at - _catchUpMs;
     if (pause > 0) {
@@ -115,8 +126,8 @@ class RoomStory {
       }
     }
     final d = RoomDescription.read(room['description']);
-    while (at + frame <= end) {
-      at += frame;
+    while (at + frameMs / pace <= end) {
+      at += frameMs / pace;
       now = at.round();
       final levels = RoomLevels.fromJson(sim['levels'] as Map<String, dynamic>);
       final player = RoomSim(levels.t, levels: levels, seed: levels.t ~/ frameMs * 7919);
@@ -372,12 +383,12 @@ class RoomStory {
 
   void _waitFor(String who) {
     room['waiting'] = {'step': who, 'since': now};
-    room['chain'] = {'step': who, 'due': now + _patience[who]!, 'looks': 0};
+    room['chain'] = {'step': who, 'due': now + _onClock(_patience[who]!), 'looks': 0};
   }
 
   void _watch(int looks) {
     room.remove('waiting');
-    room['chain'] = {'step': 'watch', 'due': now + _lookEvery, 'looks': looks};
+    room['chain'] = {'step': 'watch', 'due': now + _onClock(_lookEvery), 'looks': looks};
   }
 
   /// The air has been clean for two minutes on the room's clock.
@@ -478,6 +489,7 @@ class RoomStory {
           ...state,
           if (oxygen != null) 'oxygen': {...oxygen}..remove('trace'),
         },
+      'sim': ?(_sim == null ? null : {..._sim!, 'pace': pace}),
     };
   }
 

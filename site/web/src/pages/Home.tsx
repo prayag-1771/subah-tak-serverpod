@@ -109,7 +109,7 @@ const tourSteps = (): TourStep[] => [
     target: 'gauge',
     title: t('A bedroom with a gas heater, live', 'गैस हीटर वाला एक कमरा, लाइव'),
     text: t(
-      'A simulated bedroom plays a winter night at 20× speed and sends its readings through the same forecast and alerts a box on a wall would. 100 on the dial is the danger line.',
+      'A simulated bedroom plays a winter night at 20× speed, 5× while an alarm waits for an answer, and sends its readings through the same forecast and alerts a box on a wall would. 100 on the dial is the danger line.',
       'एक नकली कमरा सर्दियों की रात 20 गुना रफ़्तार से चलाता है और अपनी रीडिंग उसी पूर्वानुमान और अलर्ट से गुज़ारता है जिससे दीवार पर लगा बॉक्स गुज़ारता। डायल पर 100 ख़तरे की रेखा है।',
     ),
   },

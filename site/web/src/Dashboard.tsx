@@ -119,7 +119,7 @@ export function Dashboard({ live, onDemo }: { live: Live; onDemo?: () => void })
             <div className="min-w-0">
               <p className="text-[1.0625rem] font-semibold">{t(`${person}'s room tonight`, `आज रात ${person} का कमरा`)}</p>
               <p className="mono mt-1 text-faint">
-                {sim ? t(`Simulated room · real server · ${room?.sim?.speed ?? 20}× speed`, `नकली कमरा · असली सर्वर · ${room?.sim?.speed ?? 20} गुना रफ़्तार`) : t('Live from the box on the wall', 'दीवार पर लगे बॉक्स से लाइव')}
+                {sim ? t(`Simulated room · real server · ${room?.sim?.pace ?? 20}× speed`, `नकली कमरा · असली सर्वर · ${room?.sim?.pace ?? 20} गुना रफ़्तार`) : t('Live from the box on the wall', 'दीवार पर लगे बॉक्स से लाइव')}
               </p>
               {room?.sensitive && (
                 <Tag tone="ember" className="mt-2" title={t('A baby or an elderly person sleeps here, so the warning and the alarm work to a lower line', 'यहाँ कोई बच्चा या बुज़ुर्ग सोता है, इसलिए चेतावनी और अलार्म नीची रेखा पर काम करते हैं')}>
@@ -327,7 +327,7 @@ export function Dashboard({ live, onDemo }: { live: Live; onDemo?: () => void })
               [t('Exhaust fan relay', 'एग्ज़ॉस्ट फ़ैन रिले'), n?.fan ? t('On', 'चालू') : t('Off', 'बंद')],
               [t('Room phone siren', 'कमरे के फ़ोन का सायरन'), n?.alarm ? t('Sounding', 'बज रहा है') : t('Quiet', 'शांत')],
               [t('A reading every', 'हर रीडिंग'), t('2 s', '2 सेकंड में')],
-              [sim ? t('Demo speed', 'डेमो की रफ़्तार') : t('Box', 'बॉक्स'), sim ? t(`${room?.sim?.speed ?? 20}× real time`, `असली समय से ${room?.sim?.speed ?? 20} गुना`) : t('Real hardware', 'असली हार्डवेयर')],
+              [sim ? t('Demo speed', 'डेमो की रफ़्तार') : t('Box', 'बॉक्स'), sim ? t(`${room?.sim?.pace ?? 20}× real time`, `असली समय से ${room?.sim?.pace ?? 20} गुना`) : t('Real hardware', 'असली हार्डवेयर')],
             ].map(([k, v]) => (
               <div key={k} className="tile px-3.5 py-3">
                 <dt className="text-faint">{k}</dt>

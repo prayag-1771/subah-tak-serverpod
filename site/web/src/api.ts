@@ -36,7 +36,7 @@ export interface RoomView {
   waiting?: { step: string; since: number }
   validation?: { active: boolean; runId: string; startedAt: number; forecastMadeAt?: number; forecastAt?: number; window?: [number, number] }
   lastMessage?: { id: string; kind: string; hi: string; en: string; audioUrl?: string; at: number; alarm: boolean; by?: string }
-  sim?: { running: boolean; speed: number; night: number; nightStartedAt: number; controls: RoomControls }
+  sim?: { running: boolean; speed: number; /** The speed right now: slower while an alarm waits for an answer. */ pace?: number; night: number; nightStartedAt: number; controls: RoomControls }
 }
 
 export interface ReadingRow {
