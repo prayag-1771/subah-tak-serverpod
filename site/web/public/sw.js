@@ -1,7 +1,7 @@
 // The room phone keeps working through a weak connection: pages and fonts come from the cache when the
-// network is slow or gone. Readings, forecasts and alarms are never cached: they come from the API, which is
-// on another origin and passes straight through.
-const CACHE = 'subahtak-v1'
+// network is slow or gone. Readings, forecasts and alarms are never cached: everything
+// under /api passes straight through.
+const CACHE = 'subahtak-serverpod-1'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {
@@ -40,6 +40,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin === self.location.origin) {
+    if (url.pathname.startsWith('/api/')) return
     // every page is the same app shell
     if (req.mode === 'navigate') return e.respondWith(fresh(req, '/index.html'))
     // file names carry a content hash, and the voice clips never change

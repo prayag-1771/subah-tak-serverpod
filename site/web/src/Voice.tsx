@@ -55,7 +55,7 @@ export function Voice({ hi, en, url, kind, by, className, tour, label = t('Last 
     }
   }
   return (
-    <Panel label={label} right={<Tag>{voice === 'browser' ? t('Browser voice', 'ब्राउज़र की आवाज़') : t('Recorded voice', 'रिकॉर्ड की हुई आवाज़')}</Tag>} className={clsx('min-h-0 overflow-hidden', className)} tour={tour}>
+    <Panel label={label} right={<Tag>{voice === 'browser' ? t('Browser voice', 'ब्राउज़र की आवाज़') : t('Hindi voice', 'हिन्दी आवाज़')}</Tag>} className={clsx('min-h-0 overflow-hidden', className)} tour={tour}>
       <div className="flex items-start gap-4">
         <button type="button" onClick={toggle} className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-ink text-bg transition hover:scale-105" aria-label={playing ? t('Stop the voice', 'आवाज़ रोकिए') : t('Play the voice', 'आवाज़ सुनिए')}>
           {playing ? <Pause size={18} /> : <Play size={18} className="translate-x-px" />}

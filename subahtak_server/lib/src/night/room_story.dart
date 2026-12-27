@@ -72,6 +72,7 @@ class RoomStory {
     'kind': 'sim',
     'name': "Dadi's room",
     'person': 'Dadi',
+    'personHi': 'दादी',
     'heater': 'gas-heater',
     'hasFan': true,
     'sensitive': false,
@@ -419,8 +420,11 @@ class RoomStory {
       ];
       _step(AlertStep(at: now, step: step, sent: people.length));
       if (people.isNotEmpty) {
-        final m = step == 'neighbour' ? Say.neighbour(_person) : Say.family(_person);
-        room['called'] = {'to': step, 'hi': m.hi, 'en': m.en, 'at': now};
+        final hi = (room['personHi'] ?? _person) as String;
+        final (inHindi, inEnglish) = step == 'neighbour'
+            ? (Say.neighbour(hi), Say.neighbour(_person))
+            : (Say.family(hi), Say.family(_person));
+        room['called'] = {'to': step, 'hi': inHindi.hi, 'en': inEnglish.en, 'at': now};
       }
       if (step == 'everyone') return _watch(0);
       if (people.isNotEmpty) return _waitFor(step);
@@ -445,7 +449,7 @@ class RoomStory {
     final i = incident;
     if (i == null) return;
     if (status == 'closed' && say) {
-      _say('all-clear', Say.allClear(_person));
+      _say('all-clear', (hi: Say.allClear((room['personHi'] ?? _person) as String).hi, en: Say.allClear(_person).en));
       _setFan(false);
     }
     i
