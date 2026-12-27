@@ -99,10 +99,27 @@ void main() {
     expect(said(cameBack), 'bedtime');
   });
 
-  test('a window open a crack all night: nobody is woken', () async {
-    final s = tonight(start, controls: {'window': 'open'});
-    expect(await playUntil(s, () => s.incident != null, seconds: 500), isFalse);
-  });
+  for (final heater in ['gas-heater', 'angithi']) {
+    test('window open all night with the $heater: nobody is woken, and the oxygen shown agrees with "safe"', () async {
+      final s = tonight(start, controls: {'window': 'open', 'heater': heater});
+      s.room['heater'] = heater;
+      var lowest = 21.0;
+      var furthest = 0.0;
+      final woken = await playUntil(s, () {
+        final shown = (((s.room['state'] as Map?)?['oxygen'] as Map?)?['now'] as num?)?.toDouble();
+        final truth = (((s.room['sim'] as Map)['levels'] as Map?)?['o2'] as num?)?.toDouble();
+        if (shown != null && truth != null) {
+          lowest = shown < lowest ? shown : lowest;
+          furthest = (shown - truth).abs() > furthest ? (shown - truth).abs() : furthest;
+        }
+        return s.incident != null;
+      }, seconds: 500);
+      expect(woken, isFalse);
+      expect(said(s), isNot('bedtime'));
+      expect(lowest, greaterThan(20));
+      expect(furthest, lessThan(0.5));
+    });
+  }
 
   test('what a page is sent holds no inner bookkeeping', () async {
     final s = tonight(start);

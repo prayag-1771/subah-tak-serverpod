@@ -246,9 +246,16 @@ class RoomStory {
       row,
     ];
     final samples = [for (final x in recent) Sample(x.at.toDouble(), x.level, x.driver)];
-    // what was learned is how the shut room leaks: once somebody has opened the window it no longer holds
-    final shut = (_sim?['controls'] as Map?)?['window'] != 'open' && (_sim?['controls'] as Map?)?['window'] != 'crack';
-    final known = shut ? (room['knownAirChanges'] as num?)?.toDouble() : null;
+    // What was learned is how the shut room leaks. Once somebody says the window is open, that leak plus the window
+    // is where the oxygen estimate starts, and tonight's own curve corrects it.
+    final learned = (room['knownAirChanges'] as num?)?.toDouble();
+    final window = switch ((_sim?['controls'] as Map?)?['window']) {
+      'open' => Ach.open,
+      'crack' => Ach.crack,
+      _ => null,
+    };
+    final known = window == null ? learned : null;
+    final described = window == null ? (room['described'] as num?)?.toDouble() : (learned ?? Ach.sealed) + window;
     final f = forecast(samples, knownAirChanges: known, line: line);
     final o = trackOxygen(
       Oxygen.read((room['state'] as Map?)?['oxygen']),
@@ -256,7 +263,7 @@ class RoomStory {
       setup: oxygenSetup,
       exhaust: ix.exhaust,
       known: known,
-      described: (room['described'] as num?)?.toDouble(),
+      described: described,
       fast: f,
     );
     _tell(r.t, ix, f, o, samples, airFlag: airFlag, oxygenFlag: oxygenFlag);

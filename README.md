@@ -2,6 +2,8 @@
 
 **A bedtime forecast for closed, heated rooms, so the whole family wakes up.** Built on [Serverpod](https://serverpod.dev), in Dart.
 
+**Live on Serverpod Cloud: https://subah-tak.serverpod.space**
+
 ![The live room](docs/room.png)
 
 Every winter in North India, families shut the bedroom and warm it with an LPG heater or a coal angithi. The flame uses up the oxygen and fills the room with a gas nobody can see or smell. In a 15-year study at AIIMS New Delhi, 53 of 56 fatal carbon monoxide cases came in winter ([J Family Med Prim Care, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11368315/)).
@@ -24,7 +26,7 @@ An alarm rings when the air is already bad. Subah Tak ("till morning") speaks **
 | `/call` | The bedtime call for a family with only a basic phone, played in the browser |
 | `/ward` | A health worker's list for tonight, from the real weather forecast |
 | `/accuracy` | 200 simulated nights, tested in your own browser |
-| `/ask` | Questions in Hindi or English, answered only from checked documents |
+| `/ask` | Questions in Hindi or English, answered only from the safety documents in `subahtak_server/web/knowledge` |
 
 ![The room's phone and the son's phone while the alarm rings](docs/phones.png)
 
@@ -81,6 +83,8 @@ cd subahtak_server
 dart test test/engine        # the engine against saved reference nights, sentences and answers
 dart test test/night         # who is warned, who is woken and when
 dart test test/integration   # the rooms through a real server and database
+
+cd ../site && node --test core/test/*.test.ts   # the same engine in TypeScript
 ```
 
 ## Folders
@@ -90,6 +94,7 @@ dart test test/integration   # the rooms through a real server and database
 | `subahtak_server/lib/src/engine` | Room model, forecast, oxygen, sentences, the health worker's list |
 | `subahtak_server/lib/src/night` | The room's story: warnings, the alert, storage with row locks |
 | `subahtak_server/lib/src/web` | The JSON API |
+| `subahtak_server/web/knowledge` | The safety documents behind `/ask`, in Hindi and English |
 | `subahtak_client` | The generated Dart client |
 | `site` | The website (React) and the same engine in TypeScript for the pages that run in the browser |
 
