@@ -1,7 +1,7 @@
 // The room phone keeps working through a weak connection: pages and fonts come from the cache when the
 // network is slow or gone. Readings, forecasts and alarms are never cached: everything
 // under /api passes straight through.
-const CACHE = 'subahtak-serverpod-1'
+const CACHE = 'subahtak-serverpod-2'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {

@@ -62,7 +62,7 @@ export function Dashboard({ live, onDemo }: { live: Live; onDemo?: () => void })
   const m = room?.lastMessage
   const r = room?.state?.reading
   const parts = room?.state?.parts
-  const person = nameOf(room?.person ?? 'Sunita ji')
+  const person = nameOf(room?.person ?? 'Dadi')
   const report = room ? fromLive(room, rows, incident) : undefined
   const from = liveNightStart(room, rows) ?? 0
   const tonightAlerts = (incidents ?? []).filter((i) => i.startedAt >= from)
@@ -119,7 +119,7 @@ export function Dashboard({ live, onDemo }: { live: Live; onDemo?: () => void })
             <div className="min-w-0">
               <p className="text-[1.0625rem] font-semibold">{t(`${person}'s room tonight`, `आज रात ${person} का कमरा`)}</p>
               <p className="mono mt-1 text-faint">
-                {sim ? t(`Simulated room · real server · ${room?.sim?.pace ?? 20}× speed`, `नकली कमरा · असली सर्वर · ${room?.sim?.pace ?? 20} गुना रफ़्तार`) : t('Live from the box on the wall', 'दीवार पर लगे बॉक्स से लाइव')}
+                {!room ? t('Connecting to the room…', 'कमरे से जुड़ रहे हैं…') : sim ? t(`Simulated room · real server · ${room?.sim?.pace ?? 20}× speed`, `नकली कमरा · असली सर्वर · ${room?.sim?.pace ?? 20} गुना रफ़्तार`) : t('Live from the box on the wall', 'दीवार पर लगे बॉक्स से लाइव')}
               </p>
               {room?.sensitive && (
                 <Tag tone="ember" className="mt-2" title={t('A baby or an elderly person sleeps here, so the warning and the alarm work to a lower line', 'यहाँ कोई बच्चा या बुज़ुर्ग सोता है, इसलिए चेतावनी और अलार्म नीची रेखा पर काम करते हैं')}>

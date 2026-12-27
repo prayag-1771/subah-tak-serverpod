@@ -20,7 +20,11 @@ void run(List<String> args) async {
       ).call,
       '/',
     );
-    pod.webServer.addRoute(StaticRoute.directory(page.parent, cacheControlFactory: (_, _) => null), '/');
+    // Files under /assets carry their content in their name, so a browser may keep them for good.
+    CacheControlHeader? keep(Request r, FileInfo _) => r.url.path.startsWith('/assets/')
+        ? CacheControlHeader(publicCache: true, immutable: true, maxAge: const Duration(days: 365).inSeconds)
+        : null;
+    pod.webServer.addRoute(StaticRoute.directory(page.parent, cacheControlFactory: keep), '/');
   }
 
   await pod.start();

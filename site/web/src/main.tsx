@@ -82,13 +82,17 @@ function App() {
 
 startSmoothScroll()
 
+/** The words index.html shows first, kept on screen until the page's code is here. */
+const root = document.getElementById('root')!
+const splash = root.innerHTML
+
 // offline pages for the room phone; in production only, so the dev server is never served from a cache
 if (import.meta.env.PROD && 'serviceWorker' in navigator) window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => undefined))
 
-createRoot(document.getElementById('root')!).render(
+createRoot(root).render(
   <StrictMode>
     <Boundary>
-      <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+      <Suspense fallback={<div dangerouslySetInnerHTML={{ __html: splash }} />}>
         <Root />
       </Suspense>
     </Boundary>

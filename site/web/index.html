@@ -15,9 +15,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>Subah Tak</title>
+    <!-- shown at once, until the page's own code has arrived -->
+    <style>
+      body { background: #0e0d0c }
+      .splash { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 12px; color: #f4eee6; font: 700 22px 'Hanken Grotesk', Mukta, system-ui, sans-serif }
+      .splash p { margin: 0 } .splash span { font-weight: 500; opacity: .7 } .splash small { font-size: 15px; font-weight: 400; opacity: .6 }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="splash"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ff8a3d" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg><p>Subah Tak <span lang="hi">सुबह तक</span></p><small>Opening the room…</small></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
