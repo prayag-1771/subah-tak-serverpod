@@ -88,6 +88,17 @@ void main() {
     expect(waiting(s), isNot('neighbour'));
   });
 
+  test('a visitor who comes back after a minute finds the same night as one who watched', () async {
+    final watched = tonight(start, controls: {'heater': 'angithi'}, speed: 20)..room['heater'] = 'angithi';
+    final cameBack = tonight(start, controls: {'heater': 'angithi'}, speed: 20)..room['heater'] = 'angithi';
+    await playUntil(watched, () => false, seconds: 60);
+    cameBack.now += 60000;
+    await cameBack.catchUp();
+    expect(cameBack.room['state'], watched.room['state']);
+    expect(said(cameBack), said(watched));
+    expect(said(cameBack), 'bedtime');
+  });
+
   test('a window open a crack all night: nobody is woken', () async {
     final s = tonight(start, controls: {'window': 'open'});
     expect(await playUntil(s, () => s.incident != null, seconds: 500), isFalse);

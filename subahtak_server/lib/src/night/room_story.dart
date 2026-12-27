@@ -66,7 +66,8 @@ class RoomStory {
 
   // ── a new room ──
 
-  /// The demo room at 10 PM, with the heater on and everything shut.
+  /// The demo room at 10 PM, with the heater on and everything shut. It opens on its second night, already knowing
+  /// what one simulated night teaches the server about how fast this room leaks.
   static Map<String, dynamic> demo(int now) => {
     'roomId': 'demo',
     'kind': 'sim',
@@ -77,6 +78,8 @@ class RoomStory {
     'hasFan': true,
     'sensitive': false,
     'baseline': Baseline.standard.toJson(),
+    'knownAirChanges': 0.25,
+    'learned': {'at': now, 'r2': 0.997, 'minutes': 70, 'source': 'night 1'},
     'contacts': [
       {'name': 'Her son, in Delhi', 'role': 'family'},
       {'name': 'Next door', 'role': 'neighbour'},
@@ -84,7 +87,7 @@ class RoomStory {
     'sim': {
       'running': true,
       'speed': 20,
-      'night': 1,
+      'night': 2,
       'playedAt': now,
       'nightStartedAt': tenPm(now),
       'controls': const RoomControls().toJson(),
@@ -243,7 +246,9 @@ class RoomStory {
       row,
     ];
     final samples = [for (final x in recent) Sample(x.at.toDouble(), x.level, x.driver)];
-    final known = (room['knownAirChanges'] as num?)?.toDouble();
+    // what was learned is how the shut room leaks: once somebody has opened the window it no longer holds
+    final shut = (_sim?['controls'] as Map?)?['window'] != 'open' && (_sim?['controls'] as Map?)?['window'] != 'crack';
+    final known = shut ? (room['knownAirChanges'] as num?)?.toDouble() : null;
     final f = forecast(samples, knownAirChanges: known, line: line);
     final o = trackOxygen(
       Oxygen.read((room['state'] as Map?)?['oxygen']),
