@@ -1,0 +1,22 @@
+### One reading from a room, already weighed against the room's own clean air.
+class: RoomReading
+table: room_readings
+fields:
+  roomId: String
+  ### Milliseconds on the room's own clock.
+  at: int
+  ### The Smoke-Gas Index: 0 is the room's clean air, 100 its danger line.
+  level: double
+  ### Which sensor drives the index: smoke, gas or air.
+  driver: String
+  pm25: double
+  pm1: double?
+  pm10: double?
+  gas: double
+  air: double
+  temp: double
+  rh: double
+  fan: bool
+indexes:
+  room_readings_room_time:
+    fields: roomId, at

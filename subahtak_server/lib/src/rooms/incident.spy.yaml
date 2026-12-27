@@ -1,0 +1,26 @@
+### One night alert, from the danger line until the air is clean again.
+class: Incident
+table: incidents
+fields:
+  roomId: String
+  incidentId: String
+  ### open, acknowledged, closed or unresolved.
+  status: String
+  ### On the room's clock.
+  startedAt: int
+  ### On the real clock.
+  openedAt: int
+  level: double
+  ### air or oxygen.
+  cause: String
+  ### The box raised its own flag before the server's estimate did.
+  byBox: bool
+  oxygen: double
+  steps: List<AlertStep>
+  ackBy: String?
+  ackAt: int?
+  closedAt: int?
+indexes:
+  incidents_room_incident:
+    fields: roomId, incidentId
+    unique: true

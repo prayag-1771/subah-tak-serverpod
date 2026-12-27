@@ -1,0 +1,22 @@
+### A room in a few words, for an app or a screen that has no space for the charts.
+class: RoomSummary
+fields:
+  roomId: String
+  name: String
+  ### learning, clear, safe, danger-soon or danger-now.
+  status: String
+  ### The Smoke-Gas Index now.
+  level: double
+  ### The oxygen estimate now, in percent.
+  oxygen: double?
+  ### When the room is expected to turn dangerous, on the room's clock.
+  dangerAt: DateTime?
+  ### air or oxygen.
+  cause: String?
+  ### The last thing the room was told.
+  hindi: String?
+  english: String?
+  ### Whether the alarm is sounding.
+  alarm: bool
+  ### Who is being waited for: room, family or neighbour.
+  waitingFor: String?

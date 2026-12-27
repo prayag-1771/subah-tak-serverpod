@@ -1,0 +1,12 @@
+### One step of a night alert: who was told, when, and who answered.
+class: AlertStep
+fields:
+  at: int
+  step: String
+  ### How many people it reached.
+  sent: int?
+  ### Whether the room's exhaust fan was switched on.
+  fan: bool?
+  by: String?
+  ### The step that was waiting for an answer when this one came.
+  waitingAt: String?

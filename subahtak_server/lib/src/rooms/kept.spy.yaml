@@ -1,0 +1,11 @@
+### Something fetched once and kept, such as tonight's weather forecast.
+class: Kept
+table: kept
+fields:
+  key: String
+  value: String
+  at: DateTime
+indexes:
+  kept_key:
+    fields: key
+    unique: true

@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: subahtak
+      POSTGRES_PASSWORD: "coraptoiCdI5s2sl1GJyt51evHBa_f2W"
+    volumes:
+      - subahtak_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: subahtak_test
+      POSTGRES_PASSWORD: "zcbYjXqlcvDPqpnX-ZNGlJM9WlyYVOQo"
+    volumes:
+      - subahtak_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  subahtak_data:
+  subahtak_test_data:

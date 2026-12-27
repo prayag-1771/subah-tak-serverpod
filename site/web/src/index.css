@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* ── One palette for every page: a warm dark room at night. Orange is always the heater's smoke, red always
+      danger, blue always fresh air. Hindi falls through to Mukta glyph by glyph, so one font stack serves both. ── */
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0c;
+  --surface: #171614;
+  --surface-2: #221f1c;
+  --surface-3: #2b2824;
+  --border: #2d2a26;
+  --border-strong: #4a453e;
+  --text: #f4eee6;
+  --muted: #aaa196;
+  --faint: #8a8277;
+  --ember: #ff8a3d;
+  --ok: #7cc9dc;
+  --good: #8fd6a3;
+  --warn: #ffb169;
+  --bad: #ff6d58;
+  --danger: #ff4b3a;
+  --accent: #f4eee6;
+  --accent-ink: #0e0d0c;
+  --lcd-bg: #bdf07a;
+  --lcd-on: #1c3a10;
+  --tg: #2aabee;
+}
+
+@theme inline {
+  --font-sans: "Hanken Grotesk", "Mukta", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-hindi: "Mukta", "Hanken Grotesk", ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-ember: var(--ember);
+  --color-ok: var(--ok);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-danger: var(--danger);
+  --color-tg: var(--tg);
+}
+
+html {
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  overflow-x: clip;
+}
+::selection {
+  background: var(--ember);
+  color: var(--accent-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+/* labels: small, monospaced, in capitals, so they never compete with the numbers they name */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.title {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hindi {
+  font-family: var(--font-hindi);
+  line-height: 1.5;
+}
+/* Devanagari needs room above and below the line, and no tracking: spacing breaks the joined letters */
+html[lang='hi'] .mono {
+  font-family: var(--font-hindi);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[lang='hi'] .title {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.wrap {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 1024px) {
+  .wrap {
+    padding-inline: 32px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.tile {
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 12px;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s, color 0.18s, border-color 0.18s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-main {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn-main:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 84%, var(--ember));
+}
+.btn-ember {
+  background: var(--ember);
+  color: var(--accent-ink);
+}
+.btn-ember:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ember) 85%, white);
+}
+.btn-line {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.btn-line:hover:not(:disabled) {
+  border-color: var(--text);
+  background: var(--surface-2);
+}
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.18s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+input[type="range"] {
+  accent-color: var(--ember);
+}
+
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-soft {
+  animation: pulse-soft 1.4s ease-in-out infinite;
+}
+@keyframes alarm-flash {
+  0%,
+  100% {
+    background-color: #8f1310;
+  }
+  50% {
+    background-color: #b81c16;
+  }
+}
+.alarm-flash {
+  animation: alarm-flash 1.1s ease-in-out infinite;
+}
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.bar-dance {
+  animation: bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f2f0ed;
+    --surface-3: #e8e5e1;
+    --border: #d8d3cc;
+    --border-strong: #a59d92;
+    --text: #111;
+    --muted: #3c3833;
+    --faint: #5c564e;
+    --ember: #b4500f;
+    --ok: #1c5a6b;
+    --good: #1d6b35;
+    --warn: #93500a;
+    --bad: #9c1c22;
+    --danger: #9c1c22;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

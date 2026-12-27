@@ -1,0 +1,13 @@
+### A room: who sleeps there, what its box last said, and tonight's story so far.
+class: RoomRecord
+table: rooms
+fields:
+  ### The short name in the room's link, such as `demo`.
+  roomId: String
+  ### The room's whole state as JSON. One request changes it at a time, with the row locked.
+  state: String
+  updatedAt: DateTime
+indexes:
+  rooms_room_id:
+    fields: roomId
+    unique: true
