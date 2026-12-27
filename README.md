@@ -4,6 +4,8 @@
 
 **Live on Serverpod Cloud: https://subah-tak.serverpod.space**
 
+**Demo video (2 min 32 s): https://youtu.be/RalBqtYW2pg**
+
 ![The live room](docs/room.png)
 
 Every winter in North India, families shut the bedroom and warm it with an LPG heater or a coal angithi. The flame uses up the oxygen and fills the room with a gas nobody can see or smell. In a 15-year study at AIIMS New Delhi, 53 of 56 fatal carbon monoxide cases came in winter ([J Family Med Prim Care, 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11368315/)).
